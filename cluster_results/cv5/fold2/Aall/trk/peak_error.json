@@ -1,0 +1,512 @@
+{
+ "method": "R-peak timing error of CW-4b generated ECG (supervisor's metric, 2026-10-14).\n\nPrimary performance measure: the time difference between the estimated\nR-peak and the real one, instead of Pearson correlation.\n\nMethod (detector-free, one estimate per real beat)\n--------------------------------------------------\nFor every annotated R-peak r_j in a window, the beat interval is bounded by\nthe midpoints to its neighbours, [(r_{j-1}+r_j)/2, (r_j+r_{j+1})/2]. Beats\nwhose interval is not fully inside the window (first and last) are skipped.\nThe estimated peak is the argmax of the generated ECG inside that interval;\nthe error is (estimated - real) in ms.\n\nThis avoids the threshold detector, which also produces spurious peaks on the\ntrue ECG (tall T waves), see cw4b_waveform_analysis.py.\n\nReferences computed on the same beats:\n  cfg 0      generation without EEG -> chance level (~RR/4 expected |error|)\n  true-ECG   argmax of the real ECG -> sanity check (should be ~0 ms)\n\nSecondary (detector-based, reported in the JSON only): for each real R-peak,\ndistance to the nearest peak found by detect_rpeaks in the generated ECG.",
+ "summary": {
+  "cv-test|all|cfg0.0": {
+   "n_beats": 331,
+   "median_abs_ms": 178.0,
+   "mean_abs_ms": 176.1,
+   "median_signed_ms": 4.0,
+   "frac_within_25ms": 0.085,
+   "frac_within_50ms": 0.145,
+   "frac_within_100ms": 0.266,
+   "n_subjects": 3,
+   "median_of_subject_medians_ms": 194.0
+  },
+  "cv-test|all|cfg1.0": {
+   "n_beats": 331,
+   "median_abs_ms": 146.0,
+   "mean_abs_ms": 150.3,
+   "median_signed_ms": 6.0,
+   "frac_within_25ms": 0.154,
+   "frac_within_50ms": 0.236,
+   "frac_within_100ms": 0.372,
+   "n_subjects": 3,
+   "median_of_subject_medians_ms": 146.0
+  },
+  "cv-test|all|cfg2.0": {
+   "n_beats": 331,
+   "median_abs_ms": 148.0,
+   "mean_abs_ms": 152.0,
+   "median_signed_ms": 8.0,
+   "frac_within_25ms": 0.163,
+   "frac_within_50ms": 0.236,
+   "frac_within_100ms": 0.353,
+   "n_subjects": 3,
+   "median_of_subject_medians_ms": 162.0
+  },
+  "cv-test|all|cfg3.0": {
+   "n_beats": 331,
+   "median_abs_ms": 146.0,
+   "mean_abs_ms": 151.9,
+   "median_signed_ms": 6.0,
+   "frac_within_25ms": 0.175,
+   "frac_within_50ms": 0.242,
+   "frac_within_100ms": 0.36,
+   "n_subjects": 3,
+   "median_of_subject_medians_ms": 164.0
+  },
+  "cv-test|all|cfgtrue-ECG": {
+   "n_beats": 331,
+   "median_abs_ms": 8.0,
+   "mean_abs_ms": 6.4,
+   "median_signed_ms": -8.0,
+   "frac_within_25ms": 1.0,
+   "frac_within_50ms": 1.0,
+   "frac_within_100ms": 1.0,
+   "n_subjects": 3,
+   "median_of_subject_medians_ms": 10.0
+  },
+  "cv-test|mid|cfg0.0": {
+   "n_beats": 236,
+   "median_abs_ms": 162.0,
+   "mean_abs_ms": 169.7,
+   "median_signed_ms": 20.0,
+   "frac_within_25ms": 0.085,
+   "frac_within_50ms": 0.153,
+   "frac_within_100ms": 0.28,
+   "n_subjects": 2,
+   "median_of_subject_medians_ms": 176.0
+  },
+  "cv-test|mid|cfg1.0": {
+   "n_beats": 236,
+   "median_abs_ms": 163.0,
+   "mean_abs_ms": 154.9,
+   "median_signed_ms": 8.0,
+   "frac_within_25ms": 0.127,
+   "frac_within_50ms": 0.212,
+   "frac_within_100ms": 0.352,
+   "n_subjects": 2,
+   "median_of_subject_medians_ms": 170.0
+  },
+  "cv-test|mid|cfg2.0": {
+   "n_beats": 236,
+   "median_abs_ms": 171.0,
+   "mean_abs_ms": 158.1,
+   "median_signed_ms": 15.0,
+   "frac_within_25ms": 0.144,
+   "frac_within_50ms": 0.212,
+   "frac_within_100ms": 0.322,
+   "n_subjects": 2,
+   "median_of_subject_medians_ms": 169.0
+  },
+  "cv-test|mid|cfg3.0": {
+   "n_beats": 236,
+   "median_abs_ms": 166.0,
+   "mean_abs_ms": 155.9,
+   "median_signed_ms": 8.0,
+   "frac_within_25ms": 0.161,
+   "frac_within_50ms": 0.225,
+   "frac_within_100ms": 0.331,
+   "n_subjects": 2,
+   "median_of_subject_medians_ms": 169.0
+  },
+  "cv-test|mid|cfgtrue-ECG": {
+   "n_beats": 236,
+   "median_abs_ms": 4.0,
+   "mean_abs_ms": 5.4,
+   "median_signed_ms": -4.0,
+   "frac_within_25ms": 1.0,
+   "frac_within_50ms": 1.0,
+   "frac_within_100ms": 1.0,
+   "n_subjects": 2,
+   "median_of_subject_medians_ms": 6.0
+  },
+  "cv-test|strong|cfg0.0": {
+   "n_beats": 95,
+   "median_abs_ms": 204.0,
+   "mean_abs_ms": 192.0,
+   "median_signed_ms": -48.0,
+   "frac_within_25ms": 0.084,
+   "frac_within_50ms": 0.126,
+   "frac_within_100ms": 0.232,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 204.0
+  },
+  "cv-test|strong|cfg1.0": {
+   "n_beats": 95,
+   "median_abs_ms": 124.0,
+   "mean_abs_ms": 138.8,
+   "median_signed_ms": 6.0,
+   "frac_within_25ms": 0.221,
+   "frac_within_50ms": 0.295,
+   "frac_within_100ms": 0.421,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 124.0
+  },
+  "cv-test|strong|cfg2.0": {
+   "n_beats": 95,
+   "median_abs_ms": 120.0,
+   "mean_abs_ms": 136.7,
+   "median_signed_ms": -2.0,
+   "frac_within_25ms": 0.211,
+   "frac_within_50ms": 0.295,
+   "frac_within_100ms": 0.432,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 120.0
+  },
+  "cv-test|strong|cfg3.0": {
+   "n_beats": 95,
+   "median_abs_ms": 122.0,
+   "mean_abs_ms": 141.9,
+   "median_signed_ms": -2.0,
+   "frac_within_25ms": 0.211,
+   "frac_within_50ms": 0.284,
+   "frac_within_100ms": 0.432,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 122.0
+  },
+  "cv-test|strong|cfgtrue-ECG": {
+   "n_beats": 95,
+   "median_abs_ms": 10.0,
+   "mean_abs_ms": 9.1,
+   "median_signed_ms": -10.0,
+   "frac_within_25ms": 1.0,
+   "frac_within_50ms": 1.0,
+   "frac_within_100ms": 1.0,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 10.0
+  },
+  "cv-test|top+strong|cfg0.0": {
+   "n_beats": 95,
+   "median_abs_ms": 204.0,
+   "mean_abs_ms": 192.0,
+   "median_signed_ms": -48.0,
+   "frac_within_25ms": 0.084,
+   "frac_within_50ms": 0.126,
+   "frac_within_100ms": 0.232,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 204.0
+  },
+  "cv-test|top+strong|cfg1.0": {
+   "n_beats": 95,
+   "median_abs_ms": 124.0,
+   "mean_abs_ms": 138.8,
+   "median_signed_ms": 6.0,
+   "frac_within_25ms": 0.221,
+   "frac_within_50ms": 0.295,
+   "frac_within_100ms": 0.421,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 124.0
+  },
+  "cv-test|top+strong|cfg2.0": {
+   "n_beats": 95,
+   "median_abs_ms": 120.0,
+   "mean_abs_ms": 136.7,
+   "median_signed_ms": -2.0,
+   "frac_within_25ms": 0.211,
+   "frac_within_50ms": 0.295,
+   "frac_within_100ms": 0.432,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 120.0
+  },
+  "cv-test|top+strong|cfg3.0": {
+   "n_beats": 95,
+   "median_abs_ms": 122.0,
+   "mean_abs_ms": 141.9,
+   "median_signed_ms": -2.0,
+   "frac_within_25ms": 0.211,
+   "frac_within_50ms": 0.284,
+   "frac_within_100ms": 0.432,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 122.0
+  },
+  "cv-test|top+strong|cfgtrue-ECG": {
+   "n_beats": 95,
+   "median_abs_ms": 10.0,
+   "mean_abs_ms": 9.1,
+   "median_signed_ms": -10.0,
+   "frac_within_25ms": 1.0,
+   "frac_within_50ms": 1.0,
+   "frac_within_100ms": 1.0,
+   "n_subjects": 1,
+   "median_of_subject_medians_ms": 10.0
+  }
+ },
+ "by_subject": {
+  "cv-test|P017|cfg0.0": {
+   "n_beats": 95,
+   "median_abs_ms": 204.0,
+   "mean_abs_ms": 192.0,
+   "median_signed_ms": -48.0,
+   "frac_within_25ms": 0.084,
+   "frac_within_50ms": 0.126,
+   "frac_within_100ms": 0.232,
+   "tier": "strong",
+   "detector": {
+    "n_beats": 95,
+    "median_abs_ms": 152.0,
+    "mean_abs_ms": 150.6,
+    "median_signed_ms": 152.0,
+    "frac_within_25ms": 0.095,
+    "frac_within_50ms": 0.158,
+    "frac_within_100ms": 0.295
+   }
+  },
+  "cv-test|P017|cfg1.0": {
+   "n_beats": 95,
+   "median_abs_ms": 124.0,
+   "mean_abs_ms": 138.8,
+   "median_signed_ms": 6.0,
+   "frac_within_25ms": 0.221,
+   "frac_within_50ms": 0.295,
+   "frac_within_100ms": 0.421,
+   "tier": "strong",
+   "detector": {
+    "n_beats": 95,
+    "median_abs_ms": 110.0,
+    "mean_abs_ms": 113.2,
+    "median_signed_ms": 110.0,
+    "frac_within_25ms": 0.221,
+    "frac_within_50ms": 0.305,
+    "frac_within_100ms": 0.453
+   }
+  },
+  "cv-test|P017|cfg2.0": {
+   "n_beats": 95,
+   "median_abs_ms": 120.0,
+   "mean_abs_ms": 136.7,
+   "median_signed_ms": -2.0,
+   "frac_within_25ms": 0.211,
+   "frac_within_50ms": 0.295,
+   "frac_within_100ms": 0.432,
+   "tier": "strong",
+   "detector": {
+    "n_beats": 95,
+    "median_abs_ms": 102.0,
+    "mean_abs_ms": 116.3,
+    "median_signed_ms": 102.0,
+    "frac_within_25ms": 0.211,
+    "frac_within_50ms": 0.305,
+    "frac_within_100ms": 0.474
+   }
+  },
+  "cv-test|P017|cfg3.0": {
+   "n_beats": 95,
+   "median_abs_ms": 122.0,
+   "mean_abs_ms": 141.9,
+   "median_signed_ms": -2.0,
+   "frac_within_25ms": 0.211,
+   "frac_within_50ms": 0.284,
+   "frac_within_100ms": 0.432,
+   "tier": "strong",
+   "detector": {
+    "n_beats": 95,
+    "median_abs_ms": 94.0,
+    "mean_abs_ms": 112.9,
+    "median_signed_ms": 94.0,
+    "frac_within_25ms": 0.232,
+    "frac_within_50ms": 0.326,
+    "frac_within_100ms": 0.516
+   }
+  },
+  "cv-test|P017|cfgtrue-ECG": {
+   "n_beats": 95,
+   "median_abs_ms": 10.0,
+   "mean_abs_ms": 9.1,
+   "median_signed_ms": -10.0,
+   "frac_within_25ms": 1.0,
+   "frac_within_50ms": 1.0,
+   "frac_within_100ms": 1.0,
+   "tier": "strong",
+   "detector": {
+    "n_beats": 95,
+    "median_abs_ms": 4.0,
+    "mean_abs_ms": 3.0,
+    "median_signed_ms": 4.0,
+    "frac_within_25ms": 1.0,
+    "frac_within_50ms": 1.0,
+    "frac_within_100ms": 1.0
+   }
+  },
+  "cv-test|P030|cfg0.0": {
+   "n_beats": 137,
+   "median_abs_ms": 158.0,
+   "mean_abs_ms": 160.1,
+   "median_signed_ms": 46.0,
+   "frac_within_25ms": 0.095,
+   "frac_within_50ms": 0.139,
+   "frac_within_100ms": 0.255,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 137,
+    "median_abs_ms": 148.0,
+    "mean_abs_ms": 156.6,
+    "median_signed_ms": 148.0,
+    "frac_within_25ms": 0.117,
+    "frac_within_50ms": 0.175,
+    "frac_within_100ms": 0.307
+   }
+  },
+  "cv-test|P030|cfg1.0": {
+   "n_beats": 137,
+   "median_abs_ms": 146.0,
+   "mean_abs_ms": 142.0,
+   "median_signed_ms": 0.0,
+   "frac_within_25ms": 0.168,
+   "frac_within_50ms": 0.226,
+   "frac_within_100ms": 0.401,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 137,
+    "median_abs_ms": 140.0,
+    "mean_abs_ms": 149.8,
+    "median_signed_ms": 140.0,
+    "frac_within_25ms": 0.153,
+    "frac_within_50ms": 0.234,
+    "frac_within_100ms": 0.401
+   }
+  },
+  "cv-test|P030|cfg2.0": {
+   "n_beats": 137,
+   "median_abs_ms": 162.0,
+   "mean_abs_ms": 150.1,
+   "median_signed_ms": 8.0,
+   "frac_within_25ms": 0.161,
+   "frac_within_50ms": 0.212,
+   "frac_within_100ms": 0.343,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 137,
+    "median_abs_ms": 146.0,
+    "mean_abs_ms": 155.8,
+    "median_signed_ms": 146.0,
+    "frac_within_25ms": 0.153,
+    "frac_within_50ms": 0.219,
+    "frac_within_100ms": 0.38
+   }
+  },
+  "cv-test|P030|cfg3.0": {
+   "n_beats": 137,
+   "median_abs_ms": 164.0,
+   "mean_abs_ms": 148.9,
+   "median_signed_ms": 0.0,
+   "frac_within_25ms": 0.168,
+   "frac_within_50ms": 0.226,
+   "frac_within_100ms": 0.35,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 137,
+    "median_abs_ms": 152.0,
+    "mean_abs_ms": 156.9,
+    "median_signed_ms": 152.0,
+    "frac_within_25ms": 0.146,
+    "frac_within_50ms": 0.212,
+    "frac_within_100ms": 0.365
+   }
+  },
+  "cv-test|P030|cfgtrue-ECG": {
+   "n_beats": 137,
+   "median_abs_ms": 2.0,
+   "mean_abs_ms": 2.2,
+   "median_signed_ms": 0.0,
+   "frac_within_25ms": 1.0,
+   "frac_within_50ms": 1.0,
+   "frac_within_100ms": 1.0,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 137,
+    "median_abs_ms": 2.0,
+    "mean_abs_ms": 2.2,
+    "median_signed_ms": 2.0,
+    "frac_within_25ms": 1.0,
+    "frac_within_50ms": 1.0,
+    "frac_within_100ms": 1.0
+   }
+  },
+  "cv-test|P086|cfg0.0": {
+   "n_beats": 99,
+   "median_abs_ms": 194.0,
+   "mean_abs_ms": 183.0,
+   "median_signed_ms": -20.0,
+   "frac_within_25ms": 0.071,
+   "frac_within_50ms": 0.172,
+   "frac_within_100ms": 0.313,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 99,
+    "median_abs_ms": 120.0,
+    "mean_abs_ms": 138.4,
+    "median_signed_ms": 120.0,
+    "frac_within_25ms": 0.071,
+    "frac_within_50ms": 0.202,
+    "frac_within_100ms": 0.414
+   }
+  },
+  "cv-test|P086|cfg1.0": {
+   "n_beats": 99,
+   "median_abs_ms": 194.0,
+   "mean_abs_ms": 172.6,
+   "median_signed_ms": 22.0,
+   "frac_within_25ms": 0.071,
+   "frac_within_50ms": 0.192,
+   "frac_within_100ms": 0.283,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 99,
+    "median_abs_ms": 162.0,
+    "mean_abs_ms": 153.4,
+    "median_signed_ms": 162.0,
+    "frac_within_25ms": 0.101,
+    "frac_within_50ms": 0.222,
+    "frac_within_100ms": 0.323
+   }
+  },
+  "cv-test|P086|cfg2.0": {
+   "n_beats": 99,
+   "median_abs_ms": 176.0,
+   "mean_abs_ms": 169.1,
+   "median_signed_ms": 20.0,
+   "frac_within_25ms": 0.121,
+   "frac_within_50ms": 0.212,
+   "frac_within_100ms": 0.293,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 99,
+    "median_abs_ms": 166.0,
+    "mean_abs_ms": 154.5,
+    "median_signed_ms": 166.0,
+    "frac_within_25ms": 0.152,
+    "frac_within_50ms": 0.242,
+    "frac_within_100ms": 0.343
+   }
+  },
+  "cv-test|P086|cfg3.0": {
+   "n_beats": 99,
+   "median_abs_ms": 174.0,
+   "mean_abs_ms": 165.6,
+   "median_signed_ms": 18.0,
+   "frac_within_25ms": 0.152,
+   "frac_within_50ms": 0.222,
+   "frac_within_100ms": 0.303,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 99,
+    "median_abs_ms": 142.0,
+    "mean_abs_ms": 153.6,
+    "median_signed_ms": 142.0,
+    "frac_within_25ms": 0.172,
+    "frac_within_50ms": 0.263,
+    "frac_within_100ms": 0.354
+   }
+  },
+  "cv-test|P086|cfgtrue-ECG": {
+   "n_beats": 99,
+   "median_abs_ms": 10.0,
+   "mean_abs_ms": 9.8,
+   "median_signed_ms": -10.0,
+   "frac_within_25ms": 1.0,
+   "frac_within_50ms": 1.0,
+   "frac_within_100ms": 1.0,
+   "tier": "mid",
+   "detector": {
+    "n_beats": 99,
+    "median_abs_ms": 2.0,
+    "mean_abs_ms": 2.5,
+    "median_signed_ms": 2.0,
+    "frac_within_25ms": 1.0,
+    "frac_within_50ms": 1.0,
+    "frac_within_100ms": 1.0
+   }
+  }
+ }
+}

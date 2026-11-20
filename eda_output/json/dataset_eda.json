@@ -1,0 +1,258 @@
+{
+ "cohort_93": {
+  "n_dep": 41,
+  "n_ctrl": 52,
+  "age": {
+   "dep_mean": 22.902439024390244,
+   "dep_sd": 1.4457675824415985,
+   "ctrl_mean": 23.5,
+   "ctrl_sd": 1.75454591634104,
+   "all_mean": 23.236559139784948,
+   "all_sd": 1.6444759272390754,
+   "test": "Mann-Whitney U",
+   "p": 0.1261819527085125
+  },
+  "education_years": {
+   "dep_mean": 16.365853658536587,
+   "dep_sd": 0.9422339826437913,
+   "ctrl_mean": 16.71153846153846,
+   "ctrl_sd": 1.1433788671240266,
+   "all_mean": 16.559139784946236,
+   "all_sd": 1.067935488926484,
+   "test": "Mann-Whitney U",
+   "p": 0.18094025066518182
+  },
+  "bmi": {
+   "dep_mean": 21.230654720667246,
+   "dep_sd": 2.117805336688885,
+   "ctrl_mean": 21.3153093569772,
+   "ctrl_sd": 2.6570418089607792,
+   "all_mean": 21.277988495808298,
+   "all_sd": 2.421869776306221,
+   "test": "Mann-Whitney U",
+   "p": 0.8435590766710624
+  },
+  "phq": {
+   "dep_mean": 8.682926829268293,
+   "dep_sd": 4.119702807183086,
+   "ctrl_mean": 2.826923076923077,
+   "ctrl_sd": 1.2480754415067654,
+   "all_mean": 5.408602150537634,
+   "all_sd": 4.097285843780917,
+   "test": "Mann-Whitney U",
+   "p": 9.092357390054988e-17
+  },
+  "dass_stress": {
+   "dep_mean": 14.682926829268293,
+   "dep_sd": 7.753834613887002,
+   "ctrl_mean": 7.423076923076923,
+   "ctrl_sd": 5.123364985854565,
+   "all_mean": 10.623655913978494,
+   "all_sd": 7.336498955482523,
+   "test": "Mann-Whitney U",
+   "p": 1.5183915946376745e-06
+  },
+  "dass_anxiety": {
+   "dep_mean": 7.902439024390244,
+   "dep_sd": 6.323783986067125,
+   "ctrl_mean": 2.6153846153846154,
+   "ctrl_sd": 3.5543612876149675,
+   "all_mean": 4.946236559139785,
+   "all_sd": 5.599622641396491,
+   "test": "Mann-Whitney U",
+   "p": 1.7245612486142975e-06
+  },
+  "dass_depression": {
+   "dep_mean": 10.878048780487806,
+   "dep_sd": 7.280779909979491,
+   "ctrl_mean": 3.769230769230769,
+   "ctrl_sd": 3.9537293619151503,
+   "all_mean": 6.903225806451613,
+   "all_sd": 6.6562564817343945,
+   "test": "Mann-Whitney U",
+   "p": 5.4325186644769215e-09
+  },
+  "mean_hr": {
+   "dep_mean": 77.63658536585366,
+   "dep_sd": 7.484976823529949,
+   "ctrl_mean": 80.81153846153846,
+   "ctrl_sd": 10.451412398146902,
+   "all_mean": 79.41182795698924,
+   "all_sd": 9.350027312938083,
+   "test": "Mann-Whitney U",
+   "p": 0.1383602969941586
+  },
+  "sdnn_ms": {
+   "dep_mean": 76.29024390243902,
+   "dep_sd": 28.984597675990333,
+   "ctrl_mean": 76.80192307692307,
+   "ctrl_sd": 28.359709686175616,
+   "all_mean": 76.5763440860215,
+   "all_sd": 28.481154707025755,
+   "test": "Mann-Whitney U",
+   "p": 0.8224395010707419
+  },
+  "rmssd_ms": {
+   "dep_mean": 60.97317073170732,
+   "dep_sd": 30.973505003391562,
+   "ctrl_mean": 63.842307692307685,
+   "ctrl_sd": 33.26651938837597,
+   "all_mean": 62.57741935483871,
+   "all_sd": 32.13469657088215,
+   "test": "Mann-Whitney U",
+   "p": 0.72767594503974
+  },
+  "female": {
+   "dep_n": 31,
+   "ctrl_n": 41,
+   "test": "Fisher exact",
+   "p": 0.8044524680037533
+  }
+ },
+ "health_93": {
+  "no_neuro_cardio_condition": 89,
+  "no_medication": 90,
+  "right_handed": 90,
+  "smokers": 22,
+  "n": 93
+ },
+ "ecg_69": {
+  "n": 69,
+  "mean_hr": {
+   "median": 76.9,
+   "min": 63.4,
+   "max": 109.5
+  },
+  "sdnn_ms": {
+   "median": 70.5,
+   "min": 34.0,
+   "max": 158.4
+  },
+  "rmssd_ms": {
+   "median": 60.2,
+   "min": 21.5,
+   "max": 104.5
+  },
+  "n_rpeaks": {
+   "median": 578.0,
+   "min": 414.0,
+   "max": 973.0
+  },
+  "n_rpeaks_total": 40884,
+  "n_subjects_with_implausible_rr": 4,
+  "n_implausible_rr_total": 4,
+  "implausible_rr_share_pct": 0.009800318510351586
+ },
+ "session_69": {
+  "n": 69,
+  "first_task_event": {
+   "V1": 10,
+   "R1": 59
+  },
+  "sequences": [
+   {
+    "n": 40,
+    "events": "SH1 SH2 eyec eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 6,
+    "events": "SH1 SH2 eyec eyeo V1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 3,
+    "events": "SH1 SH2 SH2 eyec eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 3,
+    "events": "SH1 SH1 SH2 eyec eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 2,
+    "events": "SH1 SH2 eyec eyeo R1 R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 2,
+    "events": "SH1 SH2 eyec eyec eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 Sin Sin eyec eyeo V1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyec eyeo V1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyeo V1 V1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec [] eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyeo R1 C1 C2 V1start V1end V2 V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyeo R1 C1 C2 V1start V1 V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyeo eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 SH2 eyec eyeo V1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyec eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyeo eyec eyeo eyec eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyeo R1 C1 C2 V1 V1start V1end V2start V2end SH2 SH1"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyeo R1 C1 C2 V1start V1end V2start V2end SH2 SH1 SH2"
+   },
+   {
+    "n": 1,
+    "events": "SH1 SH2 eyec eyec eyeo R1 C1 C2 V1start V1 V1end V2start V2end SH2 SH1 SH1"
+   }
+  ],
+  "durations": {
+   "start_to_eyec": {
+    "median_s": 156.756,
+    "min_s": 51.004,
+    "max_s": 324.614
+   },
+   "eyec_to_eyeo": {
+    "median_s": 305.262,
+    "min_s": 19.6,
+    "max_s": 319.262
+   },
+   "eyeo_to_task": {
+    "median_s": 140.656,
+    "min_s": 74.452,
+    "max_s": 852.984
+   },
+   "task_block": {
+    "median_s": 926.938,
+    "min_s": 760.378,
+    "max_s": 1306.0
+   },
+   "session": {
+    "median_s": 1559.064,
+    "min_s": 1301.65,
+    "max_s": 1909.774
+   }
+  }
+ }
+}

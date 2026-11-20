@@ -1,0 +1,146 @@
+{
+ "sid": "P110",
+ "T": 233529,
+ "converged": false,
+ "n_iter": 1000,
+ "selected": 59,
+ "score": 0.052109245925262795,
+ "lag_s": 1.2,
+ "sign": -1.0,
+ "second_score": 0.051644145591713944,
+ "hr_implied_bpm": 50.0,
+ "hr_ecg_bpm": 96.15384615384616,
+ "hr_match_10pct": false,
+ "dprime_selected": 0.06787250169262375,
+ "dprime_rank_of_selected": 34,
+ "oracle_component": 23,
+ "oracle_sign": -1.0,
+ "dprime_oracle": 0.34749727025350124,
+ "gate_true_ecg": {
+  "n_beats": 136,
+  "median_abs_ms": 12.0,
+  "frac_within_50ms": 1.0
+ },
+ "variants": {
+  "ica_component": {
+   "windows": {
+    "n_beats": 136,
+    "median_abs_ms": 201.0,
+    "mean_abs_ms": 181.4,
+    "median_signed_ms": -18.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.059,
+    "frac_within_50ms": 0.14,
+    "frac_within_100ms": 0.235
+   },
+   "all_beats": {
+    "n_beats": 243,
+    "median_abs_ms": 190.0,
+    "mean_abs_ms": 175.4,
+    "median_signed_ms": 2.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.086,
+    "frac_within_50ms": 0.148,
+    "frac_within_100ms": 0.263
+   }
+  },
+  "ica_tracker": {
+   "windows": {
+    "n_beats": 136,
+    "median_abs_ms": 218.0,
+    "mean_abs_ms": 191.5,
+    "median_signed_ms": -18.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.044,
+    "frac_within_50ms": 0.11,
+    "frac_within_100ms": 0.191
+   },
+   "all_beats": {
+    "n_beats": 243,
+    "median_abs_ms": 210.0,
+    "mean_abs_ms": 191.1,
+    "median_signed_ms": -16.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.049,
+    "frac_within_50ms": 0.111,
+    "frac_within_100ms": 0.218
+   }
+  },
+  "ica_pantompkins": {
+   "windows": {
+    "n_beats": 136,
+    "median_abs_ms": 206.0,
+    "mean_abs_ms": Infinity,
+    "median_signed_ms": 8.0,
+    "n_missed": 51,
+    "frac_within_25ms": 0.081,
+    "frac_within_50ms": 0.147,
+    "frac_within_100ms": 0.279
+   },
+   "all_beats": {
+    "n_beats": 243,
+    "median_abs_ms": 204.0,
+    "mean_abs_ms": Infinity,
+    "median_signed_ms": 4.0,
+    "n_missed": 85,
+    "frac_within_25ms": 0.074,
+    "frac_within_50ms": 0.123,
+    "frac_within_100ms": 0.276
+   },
+   "detections_per_beat": 0.702
+  },
+  "oracle_component": {
+   "windows": {
+    "n_beats": 136,
+    "median_abs_ms": 189.0,
+    "mean_abs_ms": 171.9,
+    "median_signed_ms": -38.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.074,
+    "frac_within_50ms": 0.125,
+    "frac_within_100ms": 0.272
+   },
+   "all_beats": {
+    "n_beats": 243,
+    "median_abs_ms": 182.0,
+    "mean_abs_ms": 167.5,
+    "median_signed_ms": -8.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.099,
+    "frac_within_50ms": 0.16,
+    "frac_within_100ms": 0.292
+   }
+  },
+  "oracle_tracker": {
+   "windows": {
+    "n_beats": 136,
+    "median_abs_ms": 197.0,
+    "mean_abs_ms": 178.9,
+    "median_signed_ms": -18.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.088,
+    "frac_within_50ms": 0.147,
+    "frac_within_100ms": 0.243
+   },
+   "all_beats": {
+    "n_beats": 243,
+    "median_abs_ms": 200.0,
+    "mean_abs_ms": 182.5,
+    "median_signed_ms": 2.0,
+    "n_missed": 0,
+    "frac_within_25ms": 0.07,
+    "frac_within_50ms": 0.132,
+    "frac_within_100ms": 0.23
+   }
+  }
+ },
+ "n_components": 64,
+ "fit_highpass": 1.0,
+ "reject_abs": 5.0,
+ "frac_rejected": 0.7499785893436105,
+ "plausibly_cardiac": false,
+ "runtime_s": {
+  "ica": 150.9,
+  "total": 180.1
+ }
+}

@@ -1,0 +1,1554 @@
+{
+ "post_hoc": true,
+ "description": "POST HOC (2026-10-30). CW-7 vote (5 inner CV models, tau 20 ms, k >= 3) vs the single final CW-7 + tracker abstaining on its gate value, at the same number of answered true beats per subject. acc50 = % answers within 50 ms; spurious_per_beat = spurious answers per true beat (%). 'match' = linear interpolation between the bracketing stored prefixes; 'lower'/'upper' = the bracketing prefixes themselves. x = vote, y = single.",
+ "sources": {
+  "curves": "cluster_results/risk_coverage/cw7/curves.json",
+  "vote": "cluster_results/cv5_vote/results.json"
+ },
+ "tau_ms": 20,
+ "min_votes": 3,
+ "included54": {
+  "per_subject": {
+   "P012": {
+    "vote": {
+     "coverage": 12.751677852348994,
+     "acc50": 10.526315789473685,
+     "spurious_per_beat": 0.6711409395973155
+    },
+    "single_full": {
+     "coverage": 61.74496644295302,
+     "acc50": 16.304347826086957,
+     "spurious_per_beat": 1.342281879194631
+    },
+    "single_match": {
+     "coverage": 12.751677852348994,
+     "acc50": 15.789473684210526,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 12.751677852348994,
+     "acc50": 15.789473684210526,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 12.751677852348994,
+     "acc50": 15.789473684210526,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P014": {
+    "vote": {
+     "coverage": 51.03092783505155,
+     "acc50": 53.535353535353536,
+     "spurious_per_beat": 2.577319587628866
+    },
+    "single_full": {
+     "coverage": 79.89690721649484,
+     "acc50": 50.32258064516129,
+     "spurious_per_beat": 3.6082474226804124
+    },
+    "single_match": {
+     "coverage": 51.03092783505155,
+     "acc50": 60.60606060606061,
+     "spurious_per_beat": 2.0618556701030926
+    },
+    "single_lower": {
+     "coverage": 51.03092783505155,
+     "acc50": 60.60606060606061,
+     "spurious_per_beat": 2.0618556701030926
+    },
+    "single_upper": {
+     "coverage": 51.03092783505155,
+     "acc50": 60.60606060606061,
+     "spurious_per_beat": 2.0618556701030926
+    }
+   },
+   "P019": {
+    "vote": {
+     "coverage": 58.51063829787234,
+     "acc50": 85.45454545454545,
+     "spurious_per_beat": 0.5319148936170213
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 60.638297872340424,
+     "spurious_per_beat": 32.4468085106383
+    },
+    "single_match": {
+     "coverage": 58.51063829787234,
+     "acc50": 72.95454545454545,
+     "spurious_per_beat": 5.452127659574468
+    },
+    "single_lower": {
+     "coverage": 57.97872340425532,
+     "acc50": 73.39449541284404,
+     "spurious_per_beat": 5.319148936170213
+    },
+    "single_upper": {
+     "coverage": 60.1063829787234,
+     "acc50": 71.68141592920354,
+     "spurious_per_beat": 5.851063829787234
+    }
+   },
+   "P022": {
+    "vote": {
+     "coverage": 66.66666666666667,
+     "acc50": 66.41791044776119,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 95.5223880597015,
+     "acc50": 50.520833333333336,
+     "spurious_per_beat": 6.467661691542289
+    },
+    "single_match": {
+     "coverage": 66.66666666666667,
+     "acc50": 64.32835820895522,
+     "spurious_per_beat": 0.4975124378109453
+    },
+    "single_lower": {
+     "coverage": 65.17412935323384,
+     "acc50": 64.8854961832061,
+     "spurious_per_beat": 0.4975124378109453
+    },
+    "single_upper": {
+     "coverage": 67.66169154228855,
+     "acc50": 63.970588235294116,
+     "spurious_per_beat": 0.4975124378109453
+    }
+   },
+   "P023": {
+    "vote": {
+     "coverage": 92.6829268292683,
+     "acc50": 98.6842105263158,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 93.29268292682927,
+     "spurious_per_beat": 12.195121951219512
+    },
+    "single_match": {
+     "coverage": 92.6829268292683,
+     "acc50": 95.5592105263158,
+     "spurious_per_beat": 9.75609756097561
+    },
+    "single_lower": {
+     "coverage": 90.85365853658537,
+     "acc50": 95.97315436241611,
+     "spurious_per_beat": 9.75609756097561
+    },
+    "single_upper": {
+     "coverage": 93.29268292682927,
+     "acc50": 95.42483660130719,
+     "spurious_per_beat": 9.75609756097561
+    }
+   },
+   "P026": {
+    "vote": {
+     "coverage": 76.28865979381443,
+     "acc50": 95.94594594594595,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 98.96907216494846,
+     "acc50": 79.6875,
+     "spurious_per_beat": 6.185567010309279
+    },
+    "single_match": {
+     "coverage": 76.28865979381443,
+     "acc50": 89.02027027027027,
+     "spurious_per_beat": 3.479381443298969
+    },
+    "single_lower": {
+     "coverage": 74.74226804123711,
+     "acc50": 90.34482758620689,
+     "spurious_per_beat": 3.0927835051546393
+    },
+    "single_upper": {
+     "coverage": 76.80412371134021,
+     "acc50": 88.59060402684564,
+     "spurious_per_beat": 3.6082474226804124
+    }
+   },
+   "P027": {
+    "vote": {
+     "coverage": 38.06818181818182,
+     "acc50": 62.6865671641791,
+     "spurious_per_beat": 1.1363636363636365
+    },
+    "single_full": {
+     "coverage": 88.63636363636364,
+     "acc50": 46.15384615384615,
+     "spurious_per_beat": 2.840909090909091
+    },
+    "single_match": {
+     "coverage": 38.06818181818182,
+     "acc50": 65.29850746268657,
+     "spurious_per_beat": 0.5681818181818182
+    },
+    "single_lower": {
+     "coverage": 37.5,
+     "acc50": 65.15151515151516,
+     "spurious_per_beat": 0.5681818181818182
+    },
+    "single_upper": {
+     "coverage": 39.77272727272727,
+     "acc50": 65.71428571428571,
+     "spurious_per_beat": 0.5681818181818182
+    }
+   },
+   "P029": {
+    "vote": {
+     "coverage": 40.34090909090909,
+     "acc50": 84.50704225352112,
+     "spurious_per_beat": 0.5681818181818182
+    },
+    "single_full": {
+     "coverage": 72.1590909090909,
+     "acc50": 59.84251968503937,
+     "spurious_per_beat": 1.1363636363636365
+    },
+    "single_match": {
+     "coverage": 40.34090909090909,
+     "acc50": 73.70892018779344,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 39.20454545454545,
+     "acc50": 73.91304347826087,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 40.90909090909091,
+     "acc50": 73.61111111111111,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P033": {
+    "vote": {
+     "coverage": 87.11656441717791,
+     "acc50": 97.1830985915493,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 98.15950920245399,
+     "acc50": 91.875,
+     "spurious_per_beat": 1.8404907975460123
+    },
+    "single_match": {
+     "coverage": 87.11656441717791,
+     "acc50": 92.95774647887323,
+     "spurious_per_beat": 1.2269938650306749
+    },
+    "single_lower": {
+     "coverage": 87.11656441717791,
+     "acc50": 92.95774647887323,
+     "spurious_per_beat": 1.2269938650306749
+    },
+    "single_upper": {
+     "coverage": 87.11656441717791,
+     "acc50": 92.95774647887323,
+     "spurious_per_beat": 1.2269938650306749
+    }
+   },
+   "P034": {
+    "vote": {
+     "coverage": 98.46153846153847,
+     "acc50": 98.95833333333333,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 92.82051282051282,
+     "spurious_per_beat": 8.717948717948717
+    },
+    "single_match": {
+     "coverage": 98.46153846153847,
+     "acc50": 93.75,
+     "spurious_per_beat": 6.923076923076923
+    },
+    "single_lower": {
+     "coverage": 97.94871794871794,
+     "acc50": 93.717277486911,
+     "spurious_per_beat": 6.153846153846154
+    },
+    "single_upper": {
+     "coverage": 98.97435897435898,
+     "acc50": 93.78238341968913,
+     "spurious_per_beat": 7.6923076923076925
+    }
+   },
+   "P035": {
+    "vote": {
+     "coverage": 61.83574879227053,
+     "acc50": 63.28125,
+     "spurious_per_beat": 2.4154589371980677
+    },
+    "single_full": {
+     "coverage": 95.65217391304348,
+     "acc50": 42.92929292929293,
+     "spurious_per_beat": 17.8743961352657
+    },
+    "single_match": {
+     "coverage": 61.83574879227053,
+     "acc50": 46.6796875,
+     "spurious_per_beat": 7.246376811594203
+    },
+    "single_lower": {
+     "coverage": 61.35265700483092,
+     "acc50": 46.45669291338583,
+     "spurious_per_beat": 7.246376811594203
+    },
+    "single_upper": {
+     "coverage": 63.28502415458937,
+     "acc50": 47.32824427480916,
+     "spurious_per_beat": 7.246376811594203
+    }
+   },
+   "P036": {
+    "vote": {
+     "coverage": 79.42583732057416,
+     "acc50": 98.79518072289157,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 93.77990430622009,
+     "acc50": 85.71428571428571,
+     "spurious_per_beat": 1.9138755980861244
+    },
+    "single_match": {
+     "coverage": 79.42583732057416,
+     "acc50": 93.97590361445783,
+     "spurious_per_beat": 0.9569377990430622
+    },
+    "single_lower": {
+     "coverage": 79.42583732057416,
+     "acc50": 93.97590361445783,
+     "spurious_per_beat": 0.9569377990430622
+    },
+    "single_upper": {
+     "coverage": 79.42583732057416,
+     "acc50": 93.97590361445783,
+     "spurious_per_beat": 0.9569377990430622
+    }
+   },
+   "P037": {
+    "vote": {
+     "coverage": 56.89655172413793,
+     "acc50": 84.84848484848484,
+     "spurious_per_beat": 0.5747126436781609
+    },
+    "single_full": {
+     "coverage": 90.22988505747126,
+     "acc50": 60.50955414012739,
+     "spurious_per_beat": 7.471264367816092
+    },
+    "single_match": {
+     "coverage": 56.89655172413793,
+     "acc50": 78.78787878787878,
+     "spurious_per_beat": 2.8735632183908044
+    },
+    "single_lower": {
+     "coverage": 56.32183908045977,
+     "acc50": 79.59183673469387,
+     "spurious_per_beat": 2.8735632183908044
+    },
+    "single_upper": {
+     "coverage": 58.04597701149425,
+     "acc50": 77.22772277227723,
+     "spurious_per_beat": 2.8735632183908044
+    }
+   },
+   "P039": {
+    "vote": {
+     "coverage": 43.67088607594937,
+     "acc50": 50.72463768115942,
+     "spurious_per_beat": 1.8987341772151898
+    },
+    "single_full": {
+     "coverage": 83.54430379746836,
+     "acc50": 32.57575757575758,
+     "spurious_per_beat": 12.658227848101266
+    },
+    "single_match": {
+     "coverage": 43.67088607594937,
+     "acc50": 49.27536231884058,
+     "spurious_per_beat": 3.481012658227848
+    },
+    "single_lower": {
+     "coverage": 43.037974683544306,
+     "acc50": 50.0,
+     "spurious_per_beat": 3.1645569620253164
+    },
+    "single_upper": {
+     "coverage": 44.30379746835443,
+     "acc50": 48.57142857142857,
+     "spurious_per_beat": 3.7974683544303796
+    }
+   },
+   "P041": {
+    "vote": {
+     "coverage": 50.0,
+     "acc50": 33.8235294117647,
+     "spurious_per_beat": 6.617647058823529
+    },
+    "single_full": {
+     "coverage": 88.23529411764706,
+     "acc50": 30.0,
+     "spurious_per_beat": 45.588235294117645
+    },
+    "single_match": {
+     "coverage": 50.0,
+     "acc50": 35.294117647058826,
+     "spurious_per_beat": 22.058823529411764
+    },
+    "single_lower": {
+     "coverage": 50.0,
+     "acc50": 35.294117647058826,
+     "spurious_per_beat": 22.058823529411764
+    },
+    "single_upper": {
+     "coverage": 50.0,
+     "acc50": 35.294117647058826,
+     "spurious_per_beat": 22.058823529411764
+    }
+   },
+   "P046": {
+    "vote": {
+     "coverage": 79.60199004975124,
+     "acc50": 89.375,
+     "spurious_per_beat": 0.9950248756218906
+    },
+    "single_full": {
+     "coverage": 93.03482587064677,
+     "acc50": 80.74866310160428,
+     "spurious_per_beat": 1.492537313432836
+    },
+    "single_match": {
+     "coverage": 79.60199004975124,
+     "acc50": 85.3125,
+     "spurious_per_beat": 0.4975124378109453
+    },
+    "single_lower": {
+     "coverage": 78.60696517412936,
+     "acc50": 85.44303797468355,
+     "spurious_per_beat": 0.4975124378109453
+    },
+    "single_upper": {
+     "coverage": 80.59701492537313,
+     "acc50": 85.18518518518519,
+     "spurious_per_beat": 0.4975124378109453
+    }
+   },
+   "P047": {
+    "vote": {
+     "coverage": 93.43065693430657,
+     "acc50": 95.3125,
+     "spurious_per_beat": 0.7299270072992701
+    },
+    "single_full": {
+     "coverage": 99.27007299270073,
+     "acc50": 90.44117647058823,
+     "spurious_per_beat": 4.37956204379562
+    },
+    "single_match": {
+     "coverage": 93.43065693430657,
+     "acc50": 91.14583333333334,
+     "spurious_per_beat": 4.37956204379562
+    },
+    "single_lower": {
+     "coverage": 92.7007299270073,
+     "acc50": 91.33858267716535,
+     "spurious_per_beat": 4.37956204379562
+    },
+    "single_upper": {
+     "coverage": 94.8905109489051,
+     "acc50": 90.76923076923077,
+     "spurious_per_beat": 4.37956204379562
+    }
+   },
+   "P050": {
+    "vote": {
+     "coverage": 97.32620320855615,
+     "acc50": 99.45054945054945,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 98.39572192513369,
+     "spurious_per_beat": 0.0
+    },
+    "single_match": {
+     "coverage": 97.32620320855615,
+     "acc50": 98.76373626373626,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 95.72192513368984,
+     "acc50": 100.0,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 97.86096256684492,
+     "acc50": 98.36065573770492,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P052": {
+    "vote": {
+     "coverage": 95.83333333333333,
+     "acc50": 98.55072463768116,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 93.05555555555556,
+     "spurious_per_beat": 2.0833333333333335
+    },
+    "single_match": {
+     "coverage": 95.83333333333333,
+     "acc50": 96.13526570048309,
+     "spurious_per_beat": 1.3888888888888888
+    },
+    "single_lower": {
+     "coverage": 94.44444444444444,
+     "acc50": 97.05882352941177,
+     "spurious_per_beat": 1.3888888888888888
+    },
+    "single_upper": {
+     "coverage": 96.52777777777777,
+     "acc50": 95.68345323741008,
+     "spurious_per_beat": 1.3888888888888888
+    }
+   },
+   "P056": {
+    "vote": {
+     "coverage": 74.12935323383084,
+     "acc50": 90.60402684563758,
+     "spurious_per_beat": 0.9950248756218906
+    },
+    "single_full": {
+     "coverage": 97.51243781094527,
+     "acc50": 72.95918367346938,
+     "spurious_per_beat": 7.462686567164179
+    },
+    "single_match": {
+     "coverage": 74.12935323383084,
+     "acc50": 85.90604026845638,
+     "spurious_per_beat": 2.985074626865672
+    },
+    "single_lower": {
+     "coverage": 74.12935323383084,
+     "acc50": 85.90604026845638,
+     "spurious_per_beat": 2.985074626865672
+    },
+    "single_upper": {
+     "coverage": 74.12935323383084,
+     "acc50": 85.90604026845638,
+     "spurious_per_beat": 2.985074626865672
+    }
+   },
+   "P058": {
+    "vote": {
+     "coverage": 92.85714285714286,
+     "acc50": 97.43589743589743,
+     "spurious_per_beat": 0.5952380952380952
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 93.45238095238095,
+     "spurious_per_beat": 1.1904761904761905
+    },
+    "single_match": {
+     "coverage": 92.85714285714286,
+     "acc50": 98.3974358974359,
+     "spurious_per_beat": 1.1904761904761905
+    },
+    "single_lower": {
+     "coverage": 92.26190476190476,
+     "acc50": 98.70967741935483,
+     "spurious_per_beat": 1.1904761904761905
+    },
+    "single_upper": {
+     "coverage": 94.64285714285714,
+     "acc50": 97.48427672955975,
+     "spurious_per_beat": 1.1904761904761905
+    }
+   },
+   "P060": {
+    "vote": {
+     "coverage": 49.42528735632184,
+     "acc50": 83.72093023255815,
+     "spurious_per_beat": 0.5747126436781609
+    },
+    "single_full": {
+     "coverage": 95.40229885057471,
+     "acc50": 55.42168674698795,
+     "spurious_per_beat": 8.045977011494253
+    },
+    "single_match": {
+     "coverage": 49.42528735632184,
+     "acc50": 85.17441860465117,
+     "spurious_per_beat": 1.1494252873563218
+    },
+    "single_lower": {
+     "coverage": 47.701149425287355,
+     "acc50": 85.5421686746988,
+     "spurious_per_beat": 1.1494252873563218
+    },
+    "single_upper": {
+     "coverage": 50.0,
+     "acc50": 85.05747126436782,
+     "spurious_per_beat": 1.1494252873563218
+    }
+   },
+   "P067": {
+    "vote": {
+     "coverage": 62.80487804878049,
+     "acc50": 42.71844660194175,
+     "spurious_per_beat": 9.75609756097561
+    },
+    "single_full": {
+     "coverage": 97.5609756097561,
+     "acc50": 31.875,
+     "spurious_per_beat": 53.65853658536585
+    },
+    "single_match": {
+     "coverage": 62.80487804878049,
+     "acc50": 37.86407766990291,
+     "spurious_per_beat": 23.475609756097562
+    },
+    "single_lower": {
+     "coverage": 61.58536585365854,
+     "acc50": 38.613861386138616,
+     "spurious_per_beat": 23.170731707317074
+    },
+    "single_upper": {
+     "coverage": 64.02439024390245,
+     "acc50": 37.142857142857146,
+     "spurious_per_beat": 23.78048780487805
+    }
+   },
+   "P068": {
+    "vote": {
+     "coverage": 70.94594594594595,
+     "acc50": 87.61904761904762,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 93.24324324324324,
+     "acc50": 71.01449275362319,
+     "spurious_per_beat": 2.027027027027027
+    },
+    "single_match": {
+     "coverage": 70.94594594594595,
+     "acc50": 84.76190476190476,
+     "spurious_per_beat": 1.3513513513513513
+    },
+    "single_lower": {
+     "coverage": 70.94594594594595,
+     "acc50": 84.76190476190476,
+     "spurious_per_beat": 1.3513513513513513
+    },
+    "single_upper": {
+     "coverage": 70.94594594594595,
+     "acc50": 84.76190476190476,
+     "spurious_per_beat": 1.3513513513513513
+    }
+   },
+   "P070": {
+    "vote": {
+     "coverage": 96.2566844919786,
+     "acc50": 96.66666666666667,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 94.11764705882354,
+     "spurious_per_beat": 0.5347593582887701
+    },
+    "single_match": {
+     "coverage": 96.2566844919786,
+     "acc50": 95.0,
+     "spurious_per_beat": 0.5347593582887701
+    },
+    "single_lower": {
+     "coverage": 95.72192513368984,
+     "acc50": 94.97206703910615,
+     "spurious_per_beat": 0.5347593582887701
+    },
+    "single_upper": {
+     "coverage": 97.86096256684492,
+     "acc50": 95.08196721311475,
+     "spurious_per_beat": 0.5347593582887701
+    }
+   },
+   "P071": {
+    "vote": {
+     "coverage": 79.47368421052632,
+     "acc50": 94.03973509933775,
+     "spurious_per_beat": 0.5263157894736842
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 84.73684210526316,
+     "spurious_per_beat": 3.1578947368421053
+    },
+    "single_match": {
+     "coverage": 79.47368421052632,
+     "acc50": 89.40397350993378,
+     "spurious_per_beat": 2.1052631578947367
+    },
+    "single_lower": {
+     "coverage": 78.42105263157895,
+     "acc50": 89.93288590604027,
+     "spurious_per_beat": 2.1052631578947367
+    },
+    "single_upper": {
+     "coverage": 80.52631578947368,
+     "acc50": 88.88888888888889,
+     "spurious_per_beat": 2.1052631578947367
+    }
+   },
+   "P072": {
+    "vote": {
+     "coverage": 64.8936170212766,
+     "acc50": 83.60655737704919,
+     "spurious_per_beat": 0.5319148936170213
+    },
+    "single_full": {
+     "coverage": 90.95744680851064,
+     "acc50": 65.49707602339181,
+     "spurious_per_beat": 1.5957446808510638
+    },
+    "single_match": {
+     "coverage": 64.8936170212766,
+     "acc50": 82.37704918032787,
+     "spurious_per_beat": 0.5319148936170213
+    },
+    "single_lower": {
+     "coverage": 63.829787234042556,
+     "acc50": 82.5,
+     "spurious_per_beat": 0.5319148936170213
+    },
+    "single_upper": {
+     "coverage": 65.95744680851064,
+     "acc50": 82.25806451612904,
+     "spurious_per_beat": 0.5319148936170213
+    }
+   },
+   "P073": {
+    "vote": {
+     "coverage": 83.97790055248619,
+     "acc50": 94.07894736842105,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 98.89502762430939,
+     "acc50": 82.68156424581005,
+     "spurious_per_beat": 0.0
+    },
+    "single_match": {
+     "coverage": 83.97790055248619,
+     "acc50": 89.96710526315789,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 83.42541436464089,
+     "acc50": 90.06622516556291,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 85.6353591160221,
+     "acc50": 89.6774193548387,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P076": {
+    "vote": {
+     "coverage": 77.37704918032787,
+     "acc50": 95.76271186440678,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 95.08196721311475,
+     "acc50": 83.44827586206897,
+     "spurious_per_beat": 1.3114754098360655
+    },
+    "single_match": {
+     "coverage": 77.37704918032787,
+     "acc50": 91.66666666666667,
+     "spurious_per_beat": 0.9836065573770492
+    },
+    "single_lower": {
+     "coverage": 76.06557377049181,
+     "acc50": 91.8103448275862,
+     "spurious_per_beat": 0.9836065573770492
+    },
+    "single_upper": {
+     "coverage": 78.0327868852459,
+     "acc50": 91.59663865546219,
+     "spurious_per_beat": 0.9836065573770492
+    }
+   },
+   "P079": {
+    "vote": {
+     "coverage": 37.35632183908046,
+     "acc50": 75.38461538461539,
+     "spurious_per_beat": 0.5747126436781609
+    },
+    "single_full": {
+     "coverage": 83.33333333333333,
+     "acc50": 34.48275862068966,
+     "spurious_per_beat": 7.471264367816092
+    },
+    "single_match": {
+     "coverage": 37.35632183908046,
+     "acc50": 50.76923076923077,
+     "spurious_per_beat": 2.8735632183908044
+    },
+    "single_lower": {
+     "coverage": 37.35632183908046,
+     "acc50": 50.76923076923077,
+     "spurious_per_beat": 2.8735632183908044
+    },
+    "single_upper": {
+     "coverage": 37.35632183908046,
+     "acc50": 50.76923076923077,
+     "spurious_per_beat": 2.8735632183908044
+    }
+   },
+   "P080": {
+    "vote": {
+     "coverage": 100.0,
+     "acc50": 100.0,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 99.27536231884058,
+     "spurious_per_beat": 26.08695652173913
+    },
+    "single_match": {
+     "coverage": 100.0,
+     "acc50": 99.27536231884058,
+     "spurious_per_beat": 21.014492753623188
+    },
+    "single_lower": {
+     "coverage": 100.0,
+     "acc50": 99.27536231884058,
+     "spurious_per_beat": 21.014492753623188
+    },
+    "single_upper": {
+     "coverage": 100.0,
+     "acc50": 99.27536231884058,
+     "spurious_per_beat": 21.014492753623188
+    }
+   },
+   "P081": {
+    "vote": {
+     "coverage": 30.72289156626506,
+     "acc50": 62.745098039215684,
+     "spurious_per_beat": 1.2048192771084338
+    },
+    "single_full": {
+     "coverage": 83.73493975903614,
+     "acc50": 34.53237410071942,
+     "spurious_per_beat": 3.6144578313253013
+    },
+    "single_match": {
+     "coverage": 30.72289156626506,
+     "acc50": 54.2483660130719,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 29.518072289156628,
+     "acc50": 55.10204081632653,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 31.325301204819276,
+     "acc50": 53.84615384615385,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P083": {
+    "vote": {
+     "coverage": 87.78625954198473,
+     "acc50": 93.04347826086956,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 95.41984732824427,
+     "acc50": 86.4,
+     "spurious_per_beat": 7.633587786259542
+    },
+    "single_match": {
+     "coverage": 87.78625954198473,
+     "acc50": 89.1304347826087,
+     "spurious_per_beat": 5.7251908396946565
+    },
+    "single_lower": {
+     "coverage": 87.02290076335878,
+     "acc50": 89.47368421052632,
+     "spurious_per_beat": 5.343511450381679
+    },
+    "single_upper": {
+     "coverage": 88.54961832061069,
+     "acc50": 88.79310344827586,
+     "spurious_per_beat": 6.106870229007634
+    }
+   },
+   "P084": {
+    "vote": {
+     "coverage": 59.25925925925926,
+     "acc50": 53.125,
+     "spurious_per_beat": 11.728395061728396
+    },
+    "single_full": {
+     "coverage": 99.38271604938272,
+     "acc50": 57.142857142857146,
+     "spurious_per_beat": 24.074074074074073
+    },
+    "single_match": {
+     "coverage": 59.25925925925926,
+     "acc50": 69.79166666666667,
+     "spurious_per_beat": 6.172839506172839
+    },
+    "single_lower": {
+     "coverage": 57.407407407407405,
+     "acc50": 68.81720430107526,
+     "spurious_per_beat": 6.172839506172839
+    },
+    "single_upper": {
+     "coverage": 59.876543209876544,
+     "acc50": 70.10309278350516,
+     "spurious_per_beat": 6.172839506172839
+    }
+   },
+   "P085": {
+    "vote": {
+     "coverage": 73.48066298342542,
+     "acc50": 94.73684210526316,
+     "spurious_per_beat": 2.2099447513812156
+    },
+    "single_full": {
+     "coverage": 97.79005524861878,
+     "acc50": 83.05084745762711,
+     "spurious_per_beat": 16.574585635359117
+    },
+    "single_match": {
+     "coverage": 73.48066298342542,
+     "acc50": 90.22556390977444,
+     "spurious_per_beat": 15.469613259668508
+    },
+    "single_lower": {
+     "coverage": 72.37569060773481,
+     "acc50": 90.07633587786259,
+     "spurious_per_beat": 15.469613259668508
+    },
+    "single_upper": {
+     "coverage": 74.58563535911603,
+     "acc50": 90.37037037037037,
+     "spurious_per_beat": 15.469613259668508
+    }
+   },
+   "P088": {
+    "vote": {
+     "coverage": 97.46192893401015,
+     "acc50": 98.4375,
+     "spurious_per_beat": 0.5076142131979695
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 97.46192893401015,
+     "spurious_per_beat": 0.5076142131979695
+    },
+    "single_match": {
+     "coverage": 97.46192893401015,
+     "acc50": 98.17708333333333,
+     "spurious_per_beat": 0.5076142131979695
+    },
+    "single_lower": {
+     "coverage": 95.93908629441624,
+     "acc50": 98.94179894179894,
+     "spurious_per_beat": 0.5076142131979695
+    },
+    "single_upper": {
+     "coverage": 97.96954314720813,
+     "acc50": 97.92746113989638,
+     "spurious_per_beat": 0.5076142131979695
+    }
+   },
+   "P089": {
+    "vote": {
+     "coverage": 89.01734104046243,
+     "acc50": 97.40259740259741,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 97.10982658959537,
+     "acc50": 91.07142857142857,
+     "spurious_per_beat": 3.468208092485549
+    },
+    "single_match": {
+     "coverage": 89.01734104046243,
+     "acc50": 96.1038961038961,
+     "spurious_per_beat": 3.468208092485549
+    },
+    "single_lower": {
+     "coverage": 89.01734104046243,
+     "acc50": 96.1038961038961,
+     "spurious_per_beat": 3.468208092485549
+    },
+    "single_upper": {
+     "coverage": 89.01734104046243,
+     "acc50": 96.1038961038961,
+     "spurious_per_beat": 3.468208092485549
+    }
+   },
+   "P090": {
+    "vote": {
+     "coverage": 64.70588235294117,
+     "acc50": 95.04132231404958,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 90.37433155080214,
+     "acc50": 75.7396449704142,
+     "spurious_per_beat": 1.6042780748663101
+    },
+    "single_match": {
+     "coverage": 64.70588235294117,
+     "acc50": 87.60330578512396,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 64.70588235294117,
+     "acc50": 87.60330578512396,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 64.70588235294117,
+     "acc50": 87.60330578512396,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P093": {
+    "vote": {
+     "coverage": 98.88268156424581,
+     "acc50": 99.43502824858757,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 99.44134078212291,
+     "acc50": 97.75280898876404,
+     "spurious_per_beat": 0.5586592178770949
+    },
+    "single_match": {
+     "coverage": 98.88268156424581,
+     "acc50": 98.11676082862522,
+     "spurious_per_beat": 0.3724394785847299
+    },
+    "single_lower": {
+     "coverage": 97.76536312849161,
+     "acc50": 98.85714285714286,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 99.44134078212291,
+     "acc50": 97.75280898876404,
+     "spurious_per_beat": 0.5586592178770949
+    }
+   },
+   "P094": {
+    "vote": {
+     "coverage": 87.91208791208791,
+     "acc50": 96.875,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 98.9010989010989,
+     "acc50": 87.77777777777777,
+     "spurious_per_beat": 0.0
+    },
+    "single_match": {
+     "coverage": 87.91208791208791,
+     "acc50": 91.875,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 87.36263736263736,
+     "acc50": 92.45283018867924,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 89.56043956043956,
+     "acc50": 90.1840490797546,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P095": {
+    "vote": {
+     "coverage": 87.89473684210526,
+     "acc50": 99.40119760479043,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 100.0,
+     "acc50": 94.21052631578948,
+     "spurious_per_beat": 1.0526315789473684
+    },
+    "single_match": {
+     "coverage": 87.89473684210526,
+     "acc50": 100.0,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 87.36842105263158,
+     "acc50": 100.0,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 89.47368421052632,
+     "acc50": 100.0,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P098": {
+    "vote": {
+     "coverage": 40.14598540145985,
+     "acc50": 87.27272727272727,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 72.26277372262774,
+     "acc50": 51.515151515151516,
+     "spurious_per_beat": 9.489051094890511
+    },
+    "single_match": {
+     "coverage": 40.14598540145985,
+     "acc50": 81.81818181818181,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 40.14598540145985,
+     "acc50": 81.81818181818181,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 40.14598540145985,
+     "acc50": 81.81818181818181,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P099": {
+    "vote": {
+     "coverage": 75.13513513513513,
+     "acc50": 94.24460431654676,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 96.21621621621621,
+     "acc50": 82.58426966292134,
+     "spurious_per_beat": 2.1621621621621623
+    },
+    "single_match": {
+     "coverage": 75.13513513513513,
+     "acc50": 93.5251798561151,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 75.13513513513513,
+     "acc50": 93.5251798561151,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 75.13513513513513,
+     "acc50": 93.5251798561151,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P100": {
+    "vote": {
+     "coverage": 53.608247422680414,
+     "acc50": 78.84615384615384,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 84.02061855670104,
+     "acc50": 60.122699386503065,
+     "spurious_per_beat": 0.5154639175257731
+    },
+    "single_match": {
+     "coverage": 53.608247422680414,
+     "acc50": 73.07692307692308,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 53.608247422680414,
+     "acc50": 73.07692307692308,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 53.608247422680414,
+     "acc50": 73.07692307692308,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P101": {
+    "vote": {
+     "coverage": 40.35087719298246,
+     "acc50": 56.52173913043478,
+     "spurious_per_beat": 1.1695906432748537
+    },
+    "single_full": {
+     "coverage": 95.32163742690058,
+     "acc50": 37.423312883435585,
+     "spurious_per_beat": 46.198830409356724
+    },
+    "single_match": {
+     "coverage": 40.35087719298246,
+     "acc50": 42.028985507246375,
+     "spurious_per_beat": 13.450292397660819
+    },
+    "single_lower": {
+     "coverage": 40.35087719298246,
+     "acc50": 42.028985507246375,
+     "spurious_per_beat": 13.450292397660819
+    },
+    "single_upper": {
+     "coverage": 40.35087719298246,
+     "acc50": 42.028985507246375,
+     "spurious_per_beat": 13.450292397660819
+    }
+   },
+   "P102": {
+    "vote": {
+     "coverage": 80.89887640449439,
+     "acc50": 93.75,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 96.62921348314607,
+     "acc50": 76.74418604651163,
+     "spurious_per_beat": 2.808988764044944
+    },
+    "single_match": {
+     "coverage": 80.89887640449439,
+     "acc50": 88.88888888888889,
+     "spurious_per_beat": 2.247191011235955
+    },
+    "single_lower": {
+     "coverage": 79.7752808988764,
+     "acc50": 90.14084507042253,
+     "spurious_per_beat": 2.247191011235955
+    },
+    "single_upper": {
+     "coverage": 81.46067415730337,
+     "acc50": 88.27586206896552,
+     "spurious_per_beat": 2.247191011235955
+    }
+   },
+   "P104": {
+    "vote": {
+     "coverage": 53.63128491620112,
+     "acc50": 78.125,
+     "spurious_per_beat": 1.1173184357541899
+    },
+    "single_full": {
+     "coverage": 90.50279329608938,
+     "acc50": 48.148148148148145,
+     "spurious_per_beat": 17.877094972067038
+    },
+    "single_match": {
+     "coverage": 53.63128491620112,
+     "acc50": 59.895833333333336,
+     "spurious_per_beat": 3.910614525139665
+    },
+    "single_lower": {
+     "coverage": 52.513966480446925,
+     "acc50": 60.638297872340424,
+     "spurious_per_beat": 3.910614525139665
+    },
+    "single_upper": {
+     "coverage": 54.74860335195531,
+     "acc50": 59.183673469387756,
+     "spurious_per_beat": 3.910614525139665
+    }
+   },
+   "P106": {
+    "vote": {
+     "coverage": 67.5,
+     "acc50": 79.62962962962963,
+     "spurious_per_beat": 0.8333333333333334
+    },
+    "single_full": {
+     "coverage": 92.5,
+     "acc50": 66.21621621621621,
+     "spurious_per_beat": 2.9166666666666665
+    },
+    "single_match": {
+     "coverage": 67.5,
+     "acc50": 80.24691358024691,
+     "spurious_per_beat": 2.0833333333333335
+    },
+    "single_lower": {
+     "coverage": 67.08333333333333,
+     "acc50": 80.12422360248448,
+     "spurious_per_beat": 2.0833333333333335
+    },
+    "single_upper": {
+     "coverage": 68.75,
+     "acc50": 80.60606060606061,
+     "spurious_per_beat": 2.0833333333333335
+    }
+   },
+   "P107": {
+    "vote": {
+     "coverage": 31.137724550898202,
+     "acc50": 67.3076923076923,
+     "spurious_per_beat": 0.5988023952095808
+    },
+    "single_full": {
+     "coverage": 86.22754491017965,
+     "acc50": 36.80555555555556,
+     "spurious_per_beat": 19.760479041916167
+    },
+    "single_match": {
+     "coverage": 31.137724550898202,
+     "acc50": 54.48717948717948,
+     "spurious_per_beat": 5.389221556886228
+    },
+    "single_lower": {
+     "coverage": 30.538922155688624,
+     "acc50": 54.90196078431372,
+     "spurious_per_beat": 5.389221556886228
+    },
+    "single_upper": {
+     "coverage": 32.33532934131737,
+     "acc50": 53.7037037037037,
+     "spurious_per_beat": 5.389221556886228
+    }
+   },
+   "P109": {
+    "vote": {
+     "coverage": 68.59903381642512,
+     "acc50": 87.32394366197182,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 92.7536231884058,
+     "acc50": 70.3125,
+     "spurious_per_beat": 3.3816425120772946
+    },
+    "single_match": {
+     "coverage": 68.59903381642512,
+     "acc50": 76.40845070422536,
+     "spurious_per_beat": 1.4492753623188406
+    },
+    "single_lower": {
+     "coverage": 67.6328502415459,
+     "acc50": 77.14285714285714,
+     "spurious_per_beat": 1.4492753623188406
+    },
+    "single_upper": {
+     "coverage": 69.56521739130434,
+     "acc50": 75.69444444444444,
+     "spurious_per_beat": 1.4492753623188406
+    }
+   },
+   "P112": {
+    "vote": {
+     "coverage": 40.43715846994535,
+     "acc50": 52.7027027027027,
+     "spurious_per_beat": 0.546448087431694
+    },
+    "single_full": {
+     "coverage": 93.44262295081967,
+     "acc50": 39.76608187134503,
+     "spurious_per_beat": 27.3224043715847
+    },
+    "single_match": {
+     "coverage": 40.43715846994535,
+     "acc50": 52.7027027027027,
+     "spurious_per_beat": 7.6502732240437155
+    },
+    "single_lower": {
+     "coverage": 40.43715846994535,
+     "acc50": 52.7027027027027,
+     "spurious_per_beat": 7.6502732240437155
+    },
+    "single_upper": {
+     "coverage": 40.43715846994535,
+     "acc50": 52.7027027027027,
+     "spurious_per_beat": 7.6502732240437155
+    }
+   },
+   "P113": {
+    "vote": {
+     "coverage": 81.42857142857143,
+     "acc50": 92.98245614035088,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 87.14285714285714,
+     "acc50": 90.98360655737704,
+     "spurious_per_beat": 0.0
+    },
+    "single_match": {
+     "coverage": 81.42857142857143,
+     "acc50": 92.69005847953217,
+     "spurious_per_beat": 0.0
+    },
+    "single_lower": {
+     "coverage": 80.71428571428571,
+     "acc50": 92.92035398230088,
+     "spurious_per_beat": 0.0
+    },
+    "single_upper": {
+     "coverage": 82.85714285714286,
+     "acc50": 92.24137931034483,
+     "spurious_per_beat": 0.0
+    }
+   },
+   "P120": {
+    "vote": {
+     "coverage": 89.3491124260355,
+     "acc50": 93.37748344370861,
+     "spurious_per_beat": 0.591715976331361
+    },
+    "single_full": {
+     "coverage": 98.81656804733728,
+     "acc50": 91.61676646706587,
+     "spurious_per_beat": 2.9585798816568047
+    },
+    "single_match": {
+     "coverage": 89.3491124260355,
+     "acc50": 95.36423841059603,
+     "spurious_per_beat": 1.183431952662722
+    },
+    "single_lower": {
+     "coverage": 88.16568047337279,
+     "acc50": 95.30201342281879,
+     "spurious_per_beat": 1.183431952662722
+    },
+    "single_upper": {
+     "coverage": 90.53254437869822,
+     "acc50": 95.42483660130719,
+     "spurious_per_beat": 1.183431952662722
+    }
+   },
+   "P121": {
+    "vote": {
+     "coverage": 77.30061349693251,
+     "acc50": 86.5079365079365,
+     "spurious_per_beat": 0.0
+    },
+    "single_full": {
+     "coverage": 99.38650306748467,
+     "acc50": 74.07407407407408,
+     "spurious_per_beat": 4.9079754601226995
+    },
+    "single_match": {
+     "coverage": 77.30061349693251,
+     "acc50": 88.0952380952381,
+     "spurious_per_beat": 1.2269938650306749
+    },
+    "single_lower": {
+     "coverage": 76.07361963190183,
+     "acc50": 87.90322580645162,
+     "spurious_per_beat": 1.2269938650306749
+    },
+    "single_upper": {
+     "coverage": 77.91411042944786,
+     "acc50": 88.18897637795276,
+     "spurious_per_beat": 1.2269938650306749
+    }
+   }
+  },
+  "unreachable": [],
+  "n": 54,
+  "match": {
+   "acc50": {
+    "mean_x": 82.38025731898736,
+    "mean_y": 78.60013878369479,
+    "mean_diff": 3.780118535292579,
+    "x_better": 42,
+    "y_better": 11,
+    "ties": 1,
+    "n": 54,
+    "wilcoxon_p": 1.354353630192553e-05
+   },
+   "spurious_per_beat": {
+    "mean_x": 0.9773782268936743,
+    "mean_y": 3.728703232123528,
+    "mean_diff": -2.7513250052298535,
+    "x_better": 36,
+    "y_better": 7,
+    "ties": 11,
+    "n": 54,
+    "wilcoxon_p": 1.9003509612016516e-06
+   },
+   "coverage_gap_pp": {
+    "max_abs": 0.0
+   }
+  },
+  "lower": {
+   "acc50": {
+    "mean_x": 82.38025731898736,
+    "mean_y": 78.85936747751617,
+    "mean_diff": 3.5208898414712064,
+    "x_better": 40,
+    "y_better": 13,
+    "ties": 1,
+    "n": 54,
+    "wilcoxon_p": 2.5592489290550173e-05
+   },
+   "spurious_per_beat": {
+    "mean_x": 0.9773782268936743,
+    "mean_y": 3.67936508316686,
+    "mean_diff": -2.7019868562731855,
+    "x_better": 35,
+    "y_better": 7,
+    "ties": 12,
+    "n": 54,
+    "wilcoxon_p": 2.1469732464170296e-06
+   },
+   "coverage_gap_pp": {
+    "max_abs": 1.8518518518518547
+   }
+  },
+  "upper": {
+   "acc50": {
+    "mean_x": 82.38025731898736,
+    "mean_y": 78.36258741831797,
+    "mean_diff": 4.01766990066939,
+    "x_better": 42,
+    "y_better": 11,
+    "ties": 1,
+    "n": 54,
+    "wilcoxon_p": 7.328233192370032e-06
+   },
+   "spurious_per_beat": {
+    "mean_x": 0.9773782268936743,
+    "mean_y": 3.774745191242294,
+    "mean_diff": -2.7973669643486194,
+    "x_better": 36,
+    "y_better": 7,
+    "ties": 11,
+    "n": 54,
+    "wilcoxon_p": 1.6854132385009668e-06
+   },
+   "coverage_gap_pp": {
+    "max_abs": 1.7857142857142776
+   }
+  },
+  "vote_coverage_mean": 69.37192807218436
+ },
+ "all69": {
+  "available": false,
+  "reason": "cluster_results/cv5_vote69/results.json stores per-subject scores only (no single-model gate confidences or prefix counts); the 15 excluded subjects need the stored \u0177 on the cluster (../dati/cv5_vote69/yhat)."
+ }
+}

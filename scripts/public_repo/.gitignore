@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+WP2/
+data/WP2/
+checkpoints/
+runs/
+*.npy
+*.npz
+*.pth
+*.mat

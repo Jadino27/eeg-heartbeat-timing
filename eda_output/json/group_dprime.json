@@ -1,0 +1,151 @@
+{
+ "population": "69 subjects with reliable synchronization",
+ "post_hoc": true,
+ "threshold": 1.0,
+ "n_group_tests": 19,
+ "recording_vars": [
+  "field_amp_uv",
+  "prepro_kept",
+  "field_snr",
+  "alpha_ratio",
+  "blinks_open",
+  "mean_hr",
+  "sdnn_ms",
+  "rmssd_ms"
+ ],
+ "recording_vars_min_p": 0.2822688275049877,
+ "groups": {
+  "dprime": {
+   "dep_median": 1.423,
+   "ctrl_median": 2.00785,
+   "p": 0.02835921132638457
+  },
+  "field_amp_uv": {
+   "dep_median": 4.721159999999999,
+   "ctrl_median": 4.59318,
+   "p": 0.3970613340067476
+  },
+  "prepro_kept": {
+   "dep_median": 0.23485602976981937,
+   "ctrl_median": 0.3435370495819745,
+   "p": 0.3100790348925988
+  },
+  "field_snr": {
+   "dep_median": 8.325964570201732,
+   "ctrl_median": 9.147272072651514,
+   "p": 0.41745542574373207
+  },
+  "alpha_ratio": {
+   "dep_median": 2.8223287534599453,
+   "ctrl_median": 2.6608256211046557,
+   "p": 0.995207734868649
+  },
+  "alpha_closed": {
+   "dep_median": 53.410021276413204,
+   "ctrl_median": 49.809954761524985,
+   "p": 0.956890350476861
+  },
+  "occ_power_closed": {
+   "dep_median": 124.3143319817787,
+   "ctrl_median": 114.56263068544122,
+   "p": 0.41745542574373207
+  },
+  "occ_power_open": {
+   "dep_median": 205.41182459346592,
+   "ctrl_median": 193.0114560241488,
+   "p": 0.4973240230813528
+  },
+  "beta_open": {
+   "dep_median": 20.266247344477407,
+   "ctrl_median": 30.617406536618937,
+   "p": 0.7051381220724551
+  },
+  "blinks_closed": {
+   "dep_median": 0.794139252317894,
+   "ctrl_median": 0.7828758946321296,
+   "p": 0.8333153277681811
+  },
+  "blinks_open": {
+   "dep_median": 25.303592297139375,
+   "ctrl_median": 25.553904869014,
+   "p": 0.5126730171793539
+  },
+  "mean_hr": {
+   "dep_median": 75.9,
+   "ctrl_median": 79.1,
+   "p": 0.2822688275049877
+  },
+  "sdnn_ms": {
+   "dep_median": 70.8,
+   "ctrl_median": 70.05,
+   "p": 0.9425396041943862
+  },
+  "rmssd_ms": {
+   "dep_median": 59.9,
+   "ctrl_median": 61.0,
+   "p": 0.4673631045504738
+  },
+  "ecg_snr": {
+   "dep_median": 14.058,
+   "ctrl_median": 10.535499999999999,
+   "p": 0.5764475551144812
+  },
+  "sync_offset_ms": {
+   "dep_median": -222.0,
+   "ctrl_median": -219.0,
+   "p": 0.777676758324826
+  },
+  "bmi": {
+   "dep_median": 20.796729893506402,
+   "ctrl_median": 20.848942396598893,
+   "p": 0.5242613478309591
+  },
+  "age": {
+   "dep_median": 23.0,
+   "ctrl_median": 23.5,
+   "p": 0.040014067859223505
+  },
+  "female": {
+   "dep_median": 1.0,
+   "ctrl_median": 1.0,
+   "p": 0.8501220306372508
+  }
+ },
+ "sex": {
+  "n_men": 16,
+  "n_women": 53,
+  "men_per_group": {
+   "dep": 8,
+   "ctrl": 8
+  },
+  "dprime_men_median": 3.5176,
+  "dprime_women_median": 1.4465,
+  "dprime_sex_p": 4.356266695222982e-05,
+  "weak_men": 0,
+  "weak_women": 15,
+  "weak_sex_fisher_p": 0.015031647688004813
+ },
+ "correlation_with_dprime": {
+  "bmi": {
+   "rho": 0.44831808539516194,
+   "p": 0.00011193977367392707
+  },
+  "mean_hr": {
+   "rho": -0.3727847429859904,
+   "p": 0.001607428783549806
+  }
+ },
+ "adjusted": {
+  "model": "log dprime ~ depressed + female + bmi + mean_hr + age",
+  "group_coef": -0.47809456780040593,
+  "group_ratio": 0.6199635656189857,
+  "group_p": 0.007959333097324904,
+  "r2": 0.45004723669712865,
+  "covariate_p": {
+   "female": 0.005229932761503244,
+   "bmi": 0.012413590626446898,
+   "mean_hr": 0.01593038325890229,
+   "age": 0.587270649652397
+  }
+ }
+}

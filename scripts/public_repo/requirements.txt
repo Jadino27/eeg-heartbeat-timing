@@ -1,0 +1,11 @@
+torch==2.7.1
+numpy
+scipy
+scikit-learn==1.7.2
+matplotlib
+tensorboard
+tqdm
+h5py
+pandas
+openpyxl
+pytest
