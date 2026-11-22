@@ -145,7 +145,7 @@ def vote_support(beats_per_model, tau):
 
 
 def score_subject(answers, rpeaks, tol_ms=50.0):
-    """Coverage, accuracy and spurious answers on the interior beats (intervals of the supervisor's metric).
+    """Coverage, accuracy and spurious answers on the interior beats (beat intervals of the R-peak timing metric).
 
     Parameters
     ----------
