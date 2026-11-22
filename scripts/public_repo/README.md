@@ -40,7 +40,8 @@ from every per-subject record.
 Python 3.10 and, for training, a CUDA GPU (the experiments ran on an NVIDIA Tesla T4).
 
 ```bash
-python3 -m venv venv && source venv/bin/activate
+python3.10 -m venv venv && source venv/bin/activate
+pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
 pip install -r requirements.txt
 ```
 
@@ -55,12 +56,125 @@ pip install -r requirements.txt
 | `scripts/` | experiment scripts: cross-validation (`cv5_*.py`), ensembles (`loso_ensemble.py`, `cv5_cw7_vote.py`), vote sensitivity, ICA baseline, scoring of the estimates (`cv5_condition_score.py`, `split_condition_score.py`); `scripts/cluster/` holds the shell pipelines used on the GPU server |
 | `tests/` | unit tests |
 
-The order of the experiments and the exact commands are given in Appendix A of the thesis. Each script documents
-its inputs, outputs and usage in its docstring, for example:
+Each script documents its inputs, outputs and usage in its docstring.
+
+## Running the experiments
+
+The steps below reproduce the final pipeline in the order in which it was run (Appendix A of the thesis lists all
+fifteen experiments with their run times). Each step reads the outputs of the steps before it. All commands run from
+the root of the repository; `$DATA` is the directory that holds the recordings (`$DATA/WP2`) and the derived arrays.
+The shell pipelines in `scripts/cluster/` chain the steps of each experiment, skip every step whose output exists and
+stop at the first error. Steps 8 and 10–14 (per-beat d′ criterion, baselines, failure analysis, ensembles, vote
+sensitivity) are single scripts whose usage is given in their docstrings.
+
+### 1. Synchronization and preprocessing
 
 ```bash
-python3 scripts/cv5_condition_score.py --out eda_output/cv5_condition/condition_score.json
+python3 -m src.data.estimate_sync --data-dir $DATA/WP2 --split data/split_tiered.json \
+    --output data/sync_table.json --workers 5
+python3 -m src.data.preprocess --data-dir $DATA/WP2 \
+    --output-dir $DATA/processed_cardio_sync \
+    --split-file data/split_tiered.json --sync-table data/sync_table.json --unreliable skip
+python3 scripts/verify_resync.py --data-dir $DATA/processed_cardio_sync \
+    --output eda_output/sync/verify_resync.json
+```
+
+### 2. Per-subject ECG-calibrated decoders
+
+```bash
+python3 scripts/bcg_template_oracle.py --data-dir $DATA/WP2 --no-cross \
+    --sync-table data/sync_table.json --output-dir eda_output/bcg_atlas_sync
+python3 -m src.data.make_virtual_channel --data-dir $DATA/WP2 --channel yhat \
+    --fits-dir eda_output/bcg_atlas_sync/fits --split data/split_sync.json \
+    --sync-table data/sync_table.json --train-keep-frac 0.7 \
+    --output-dir $DATA/processed_cardio_sync_yhat \
+    --heldout-dir $DATA/processed_cardio_sync_yhat_trainheld
+```
+
+`scripts/make_cw5_eval_windows.py` then fixes the evaluation windows of the validation and test subjects once; every later model is scored on them.
+
+### 3. Shared linear decoder
+
+```bash
+python3 scripts/pooled_decoder.py --data-dir $DATA/processed_cardio_sync \
+    --split data/split_sync.json --eval-windows $DATA/cw5_sync/eval_windows.json \
+    --fits-dir eda_output/bcg_atlas_sync/fits --output-dir eda_output/pooled_decoder
+python3 scripts/pooled_crossfit.py --data-dir $DATA/processed_cardio_sync \
+    --split data/split_sync.json --pooled-dir eda_output/pooled_decoder \
+    --output-dir $DATA/processed_cardio_sync_pooledcf \
+    --heldout-dir $DATA/processed_cardio_sync_pooledcf_trainheld
+```
+
+### 4. CW-7
+
+```bash
+python3 scripts/mixture_decoder_cv.py --K 1 2 4 8 --spectral 0 --out eda_output/cw7/cv_K.json
+python3 -m src.main_mixture_decoder --data-dir $DATA/processed_cardio_sync \
+    --split-file data/split_sync.json \
+    --crossfit $DATA/processed_cardio_sync_pooledcf/crossfit_decoders.npz \
+    --fits-dir eda_output/bcg_atlas_sync/fits --K 4 --spectral-weight 0.0 \
+    --logdir runs/cw7/final --checkpoint-dir checkpoints/cw7/final
+```
+
+With `--fold k`, `src.main_mixture_decoder` trains without the training subjects of inner fold k; these models give the out-of-fold estimates of step 5 and, in the cross-validation, the members of the CW-7 ensemble. `--seed` (default 0) seeds PyTorch, NumPy and the window sampler.
+
+### 5. Rhythm tracker fit
+
+```bash
+python3 scripts/crossfit_yhat_train.py --out-dir $DATA/cw7_crossfit_yhat
+python3 scripts/rhythm_tracker_fit.py --yhat-dir $DATA/cw7_crossfit_yhat \
+    --out eda_output/rhythm/fit.json
+```
+
+The fit exits with status 2 when the cross-validated gain of the tracker is below one percentage point (stopping rule fixed before the run).
+
+### 6. Generator (CW-4b-sync, explored approach)
+
+```bash
+python3 -m src.main_diffusion --data-dir $DATA/processed_cardio_sync_yhat \
+    --eeg-channels 1 --concat-cond --t-high-frac 0.5 --t-high-min 900 \
+    --logdir runs/cw4b_sync --checkpoint-dir checkpoints/cw4b_sync \
+    --epochs 200 --patience 30 --batch-size 32 --lr 1e-4 --weight-decay 1e-2 \
+    --diffusion-T 1000 --cfg-drop-prob 0.3 --ddim-steps 50 --cfg-scale 1.0 \
+    --ema-decay 0.9999 --warmup-steps 1000 --val-samples 32 --batches-per-epoch 450 \
+    --prediction-type v --clamp-range 10.0
+```
+
+### 7. Conditions, generated windows and R-peak error
+
+```bash
+python3 -m src.evaluation.make_encoder_condition --data-dir $DATA/processed_cardio_sync \
+    --yhat-dir $DATA/processed_cardio_sync_yhat --split-file data/split_sync.json \
+    --eval-windows $DATA/cw5_sync/eval_windows.json \
+    --params-dir $DATA/cw5_sync/oracle_params --set test --method mixture \
+    --mixture-checkpoint checkpoints/cw7/final/best_mixture_decoder.pth \
+    --rhythm-params eda_output/rhythm/fit.json --rhythm-kind tracker \
+    --check-against $DATA/processed_cardio_sync_cw7_test \
+    --output-dir $DATA/processed_cardio_sync_rhythm_test
+python3 -m src.main_eval_diffusion --data-dir $DATA/processed_cardio_sync_rhythm_test \
+    --checkpoint checkpoints/cw4b_sync/best_diffusion.pth \
+    --output-dir evaluation_output/final_test_tracker --splits val \
+    --cfg-scales 0.0 1.0 --windows-per-subject 20 --ddim-steps 50 --seed 42 --save-samples
+python3 scripts/cw4b_peak_error.py \
+    --samples evaluation_output/final_test_tracker/samples_val.npz --labels unseen-test \
+    --split data/split_sync.json --output-dir eda_output/final_test/test_tracker
+```
+
+Without the two `--rhythm-*` options the condition is the estimate of CW-7 alone; `--method pooled` selects the shared linear decoder. `--check-against` asserts that the tracked condition is computed from the same ŷ as the stored CW-7 condition. A condition folder stores its subjects under the name `val`, so a folder of test subjects is read with `--splits val`. `--seed 42` fixes, per subject, the evaluation windows and the initial noise.
+
+### 9. Subject-wise cross-validation
+
+`scripts/cv5_folds.py` assigns the folds and `scripts/cv5_build_data.py` builds the data of every fold; the shell pipelines in `scripts/cluster/` (`cv5_*.sh`) run steps 3–7 in each fold. Windows and noise are seeded by the subject identifier (`--window-seed-mode sid`). The summary over folds runs on the result files alone:
+
+```bash
+python3 scripts/cv5_summary.py --root cluster_results/cv5
+```
+
+### 15. Scoring of the estimates
+
+```bash
 python3 scripts/split_condition_score.py --out eda_output/split_condition/split_condition_score.json
+python3 scripts/cv5_condition_score.py --out eda_output/cv5_condition/condition_score.json
 ```
 
 ## Tests
