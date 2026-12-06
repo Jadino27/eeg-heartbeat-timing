@@ -15,6 +15,13 @@ shared by all subjects and no ECG of the subject at hand:
 Performance is measured as R-peak timing error against the recorded ECG (beats within 50 ms, mean over subjects),
 in a subject-wise 5-fold cross-validation and on a held-out test set.
 
+## Slides
+
+| File | Content |
+|---|---|
+| [`slides/thesis-defense.pdf`](slides/thesis-defense.pdf) | thesis defense (18 slides): problem, data, method, results, limitations |
+| [`slides/graduation-talk.pdf`](slides/graduation-talk.pdf) | short graduation talk (5 minutes, 9 slides) |
+
 ## Data
 
 The recordings (WP2 cohort, 128-channel EEG with a simultaneous ECG) belong to the study that collected them and are
@@ -55,6 +62,7 @@ pip install -r requirements.txt
 | `src/main_*.py` | command-line entry points |
 | `scripts/` | experiment scripts: cross-validation (`cv5_*.py`), ensembles (`loso_ensemble.py`, `cv5_cw7_vote.py`), vote sensitivity, ICA baseline, scoring of the estimates (`cv5_condition_score.py`, `split_condition_score.py`); `scripts/cluster/` holds the shell pipelines used on the GPU server |
 | `tests/` | unit tests |
+| `slides/` | the defense slides and the graduation talk, as PDF |
 
 Each script documents its inputs, outputs and usage in its docstring.
 
