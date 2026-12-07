@@ -1,19 +1,65 @@
-# Cross-subject heartbeat detection from EEG
+<div align="center">
+
+# 🫀 Cross-subject heartbeat detection from EEG
+
+**The time of every heartbeat, read from scalp EEG alone, with one model shared by all subjects.**
+
+[**Defense slides (PDF)**](slides/thesis-defense.pdf) · [Results](#results) · [Data](#data) · [Running the experiments](#running-the-experiments)
+
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C?logo=pytorch&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7.2-F7931E?logo=scikitlearn&logoColor=white)
+![CUDA](https://img.shields.io/badge/trained_on-NVIDIA_Tesla_T4-76B900?logo=nvidia&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
+![System architecture: minimally filtered EEG, shared decoder CW-7, rhythm tracker, ensemble vote](docs/images/architecture.png)
+
+</div>
 
 Code of the MSc thesis *Design and Experimentation of Cross-Subject Heartbeat Detection from EEG Signals*
 (University of Pisa, 2026).
 
+## How it works
+
 The method recovers the time of each heartbeat from minimally filtered 128-channel scalp EEG, with one model
 shared by all subjects and no ECG of the subject at hand:
 
-1. **CW-7**, a shared mixture decoder of lagged linear filters, maps the EEG to a one-channel cardiac estimate ŷ;
-2. a **rhythm tracker** (a hidden Markov model of the heart rhythm) turns ŷ into a tracked estimate ŷ′ whose
-   peaks mark the beats;
-3. an **ensemble vote**: five decoders, each followed by the tracker, vote on every beat, and the system abstains
-   where they disagree.
+| Step | What it does |
+|---|---|
+| **1. CW-7** | a shared mixture decoder of lagged linear filters, maps the EEG to a one-channel cardiac estimate ŷ |
+| **2. Rhythm tracker** | a hidden Markov model of the heart rhythm, turns ŷ into a tracked estimate ŷ′ whose peaks mark the beats |
+| **3. Ensemble vote** | five decoders, each followed by the tracker, vote on every beat, and the system abstains where they disagree |
 
 Performance is measured as R-peak timing error against the recorded ECG (beats within 50 ms, mean over subjects),
 in a subject-wise 5-fold cross-validation and on a held-out test set.
+
+| A faint trace of each heartbeat reaches the EEG | The rhythm tracker keeps the peaks that follow the rhythm |
+|---|---|
+| ![EEG and ECG recorded together, and the EEG averaged on the R-peaks of the ECG](docs/images/cardiac-trace.png) | ![Synthetic example of the rhythm tracker: a tall noise peak is removed, a low beat is kept](docs/images/rhythm-tracker.png) |
+| one subject; dotted lines: R-peaks of the ECG | synthetic example; dotted lines: ECG beats, not seen by the tracker |
+
+## Results
+
+Figures from the [defense slides](slides/thesis-defense.pdf); the numbers are computed from the result files in
+`cluster_results/` and `eda_output/`.
+
+| Setting | Beats within 50 ms |
+|---|---|
+| Chance level (our own output, shifted 2–20 s in time) | 14.0 % |
+| CW-7 alone, 5-fold cross-validation on 69 subjects | 52.0 % |
+| CW-7 + rhythm tracker, 5-fold cross-validation on 69 subjects | **60.8 %** (95 % interval 54.4–67.1 %) |
+| the 54 subjects whose single beats stand out from the noise | 68.6 % |
+| held-out test set, 12 untouched subjects | 59.3 % (a decoder fitted to each one's own ECG: 56.2 %) |
+
+![Cross-validation on 69 subjects: chance, decoder and tracker, and the median timing error of each subject](docs/images/cross-validation.png)
+
+The ensemble vote trades coverage for accuracy: over all 69 subjects, from a single model to the vote of five,
+coverage goes from 91.9 % to 62.5 %, correct answers from 61.8 % to 74.5 % and spurious answers from 8.2 % to 2.1 %;
+the accuracy is higher in 66 of 69 subjects.
+
+![Ensemble vote on all 69 subjects: coverage, correct answers and spurious answers](docs/images/ensemble-vote.png)
 
 ## Slides
 
@@ -190,6 +236,18 @@ python3 scripts/cv5_condition_score.py --out eda_output/cv5_condition/condition_
 ```bash
 python3 -m pytest tests/
 ```
+
+## Built with
+
+Python 3.10, PyTorch 2.7.1 (CUDA 11.8 wheels), NumPy, SciPy, scikit-learn 1.7.2, pandas, h5py, Matplotlib,
+TensorBoard and pytest (see `requirements.txt`).
+
+## Credits
+
+MSc thesis of Jad Mahmoud, Master's Degree in Artificial Intelligence and Data Engineering, Department of Information
+Engineering, University of Pisa (academic year 2025/2026). Supervisors: Prof. Mario G. C. A. Cimino and
+Dr. Guido Gagliardi. The recordings belong to the WP2 study that collected them. All figures in this README come
+from the [defense slides](slides/thesis-defense.pdf).
 
 ## License
 
